@@ -147,10 +147,11 @@ h1 {
 .ticket-head h2 { font: inherit; }
 .ticket-head span { color: var(--paper-dim); }
 
+/* From, the stamp and To share one middle line across the ticket. */
 .route {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  align-items: end;
+  align-items: center;
   gap: 12px;
   margin-top: 16px;
 }
@@ -191,13 +192,17 @@ h1 {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: calc(100% - 21px);
+  top: 50%;
+  /* As wide as the gap between From and To, so it never lands on them. */
+  width: 100%;
+  display: grid;
+  justify-items: center;
   translate: -50% -50%;
   pointer-events: none;
 }
 .stamp svg {
   display: block;
-  width: clamp(132px, 36vw, 172px);
+  width: min(172px, 92%);
   height: auto;
   overflow: visible;
   transform: rotate(-9deg);
@@ -394,7 +399,7 @@ h1 {
   .rules ol { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .rules li img { height: 210px; max-width: 340px; }
 
-  .screens ul { grid-auto-flow: initial; grid-template-columns: repeat(3, 1fr); max-width: 940px; margin: 40px auto 0; padding: 0; overflow: visible; }
+  .screens ul { grid-auto-flow: initial; grid-template-columns: repeat(4, 1fr); max-width: 1080px; margin: 40px auto 0; padding: 0; overflow: visible; }
 }
 
 /* ---------- Motion: the stamp thumps down once ---------- */
