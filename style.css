@@ -606,3 +606,38 @@ h1 { font-weight: 700; text-box: trim-both cap text; }
 .doc-card b { font-weight: 600; }
 .doc-card a { color: var(--blue-ink); }
 .doc-card a:focus-visible { outline-color: var(--blue-ink); }
+
+/* ---------- Printable puzzle pages: the logo over one card with a picture ---------- */
+.print { --logo-w: min(320px, 100vw - 2 * var(--gutter)); --u: calc(var(--logo-w) / 940); }
+.print-logo { display: block; width: fit-content; margin-inline: auto; text-decoration: none; }
+.print .logo { display: block; }
+.print-shot { margin-top: 22px; }
+.print-shot img { display: block; width: 100%; height: auto; border-radius: 14px; background: #c9d3df; }
+.print-next { margin-top: 18px; }
+/* The solution starts blurred; the button over it clears it. */
+.print-shot { position: relative; overflow: hidden; border-radius: 14px; }
+.print-shot img { transition: filter 0.4s ease; }
+.print-shot.is-hidden img { filter: blur(22px); transform: scale(1.06); }
+.print-reveal { display: none; }
+.print-shot.is-hidden .print-reveal {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--paper-ink);
+  cursor: pointer;
+}
+.print-reveal span {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ivory);
+  box-shadow: 0 3px 0 var(--ivory-edge), 0 10px 24px -10px rgba(2, 6, 16, 0.5);
+}
+.print-shot.is-hidden .print-reveal:hover span, .print-shot.is-hidden .print-reveal:focus-visible span { text-decoration: underline; }
