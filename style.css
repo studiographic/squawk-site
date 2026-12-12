@@ -641,3 +641,62 @@ h1 { font-weight: 700; text-box: trim-both cap text; }
   box-shadow: 0 3px 0 var(--ivory-edge), 0 10px 24px -10px rgba(2, 6, 16, 0.5);
 }
 .print-shot.is-hidden .print-reveal:hover span, .print-shot.is-hidden .print-reveal:focus-visible span { text-decoration: underline; }
+
+/* ---------- Printable puzzle ---------- */
+
+.printed {
+  padding: clamp(64px, 10vh, 112px) var(--gutter) 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+.printed h2 {
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.printed .screens-lede { margin-inline: auto; }
+.print-card { max-width: 760px; margin-top: 32px; }
+.print-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.print-photos img { display: block; width: 100%; height: auto; border-radius: 14px; background: #e4e2dc; }
+.print-facts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-top: 22px;
+  padding-bottom: 20px;
+  border-bottom: 2px dashed var(--paper-line);
+}
+.print-facts dt {
+  font-family: var(--code);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.print-facts dd { margin-top: 4px; font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.print-copy { margin: 20px auto 0; max-width: 52ch; color: var(--paper-dim); text-wrap: pretty; }
+.print-get {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  margin-top: 22px;
+  padding: 12px 24px;
+  border-radius: 16px;
+  background: var(--blue-ink);
+  box-shadow: 0 4px 0 #154a9c;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.15s ease, translate 0.15s ease, box-shadow 0.15s ease;
+}
+.print-get:hover { background: #2a73e0; }
+.print-get:active { translate: 0 3px; box-shadow: 0 1px 0 #154a9c; }
+.print-get:focus-visible { outline: 3px solid var(--blue-ink); outline-offset: 3px; }
+.print-card .rules-foot a { color: var(--blue-ink); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .print-get { transition: none; } }
